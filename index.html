@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Alishba!</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #ffeef2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            z-index: 10;
+        }
+        h1 {
+            color: #ff4a76;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        /* Cake Styling */
+        .cake-container {
+            position: relative;
+            height: 250px;
+            margin: 40px auto;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        .cake {
+            position: relative;
+            width: 200px;
+            height: 120px;
+            background: #f7a3b7;
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .cake::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: #fff;
+            border-radius: 10px 10px 0 0;
+        }
+        .cream-drip {
+            position: absolute;
+            top: 25px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://w3.org" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0,0 Q10,15 20,0 T40,0 T60,0 T80,0 T100,0 V20 H0 Z" fill="white"/></svg>');
+            background-size: 50px 20px;
+        }
+        .candle {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 50px;
+            background: linear-gradient(to right, #ffe100, #ff9000);
+            border-radius: 4px 4px 0 0;
+            transition: opacity 0.5s ease;
+        }
+        .flame {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 20px;
+            background: #ff5e00;
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 10px #ff9000;
+            animation: flicker 0.6s infinite alternate;
+        }
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.1) skewX(5deg); }
+        }
+        .cake.cut {
+            width: 180px;
+            background: #e08296;
+        }
+        .cake.cut::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background: rgba(0,0,0,0.1);
+        }
+
+        /* Envelope / Letter Card Styling */
+        .card-wrapper {
+            display: none;
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        .letter {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: left;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 2px solid #ffccd7;
+        }
+        .letter-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 20px;
+        }
+        .btn {
+            background-color: #ff4a76;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+            align-self: center;
+            box-shadow: 0 4px 10px rgba(255, 74, 118, 0.3);
+        }
+        .btn:hover {
+            background-color: #e0325e;
+        }
+        .instruction {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        /* Confetti Effect */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0.8;
+            animation: fall 3s linear infinite;
+            top: -10px;
+        }
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); top: -10px; }
+            100% { transform: translateY(100vh) rotate(360deg); top: 100vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="stage-cake">
+            <h1 id="title-text">Happy Birthday, Alishba! ✨</h1>
+            <div class="cake-container" onclick="cutCake()">
+                <div class="candle" id="candle">
+                    <div class="flame" id="flame"></div>
+                </div>
+                <div class="cake" id="cake">
+                    <div class="cream-drip"></div>
+                </div>
+            </div>
+            <p class="instruction" id="action-hint">Tap the cake to make a wish and cut it!</p>
+        </div>
+
+        <div id="stage-card" class="card-wrapper">
+            <div class="letter">
+                <div class="letter-text" id="wish-content">
+                    <!-- Text changes dynamically -->
+                </div>
+                <button class="btn" id="next-btn" onclick="nextWish()">Next Wish ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+
+        function createConfetti() {
+            const colors = ['#ff4a76', '#ffcad4', '#b5e2fa', '#edafb8', '#f4e285'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confetti.style.width = Math.random() * 8 + 6 + 'px';
+                confetti.style.height = confetti.style.width;
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+
+        function cutCake() {
+            const flame = document.getElementById('flame');
+            const cake = document.getElementById('cake');
+            const hint = document.getElementById('action-hint');
+            
+            // Blow candle and cut cake
+            flame.style.opacity = '0';
+            cake.classList.add('cut');
+            hint.innerText = "Beautiful! Opening your wishes...";
+            
+            createConfetti();
+
+            // Transition to card stage
+            setTimeout(() => {
+                document.getElementById('stage-cake').style.display = 'none';
+                document.getElementById('stage-card').style.display = 'block';
+                showWish();
+            }, 2000);
+        }
+
+        function showWish() {
+            const content = document.getElementById('wish-content');
+            const btn = document.getElementById('next-btn');
+
+            if (currentStep === 1) {
+                content.innerHTML = `<strong>Dear Alishba,</strong><br><br> Happy Birthday to my absolute best friend! 🎂 I hope this year brings you infinite laughter, success, and all the beautiful things you deserve. Thank you for always being the brightest light in my life. Stay blessed always! ✨`;
+                btn.innerText = "Read Next Wish ❤️";
+            } else if (currentStep === 2) {
+                content.innerHTML = `<strong>Alishba...</strong><br><br> Now that the happy celebrations are spoken out loud, there is something my heart needs to tell you. I know you are engaged now, and your life is moving in a beautiful new direction. But before you step into that future, I need to be completely honest with myself, and with you. <br><br>I love you. I have loved you deeply, more than just a best friend, for a very long time. Seeing you happy means everything to me, even if that happiness is with someone else. I just needed you to know how truly special you are to me before time moves forward.`;
+                btn.innerText = "Close Card ❤️";
+            }
+        }
+
+        function nextWish() {
+            if (currentStep === 1) {
+                currentStep = 2;
+                showWish();
+            } else {
+                document.getElementById('stage-card').innerHTML = "<h2 style='color: #ff4a76; text-align: center;'>Always here for you, Alishba. Forever. 🌹</h2>";
+            }
+        }
+    </script>
+</body>
+</html>
